@@ -1,0 +1,116 @@
+'use client';
+
+import { AiFillInstagram } from "react-icons/ai";
+import { WhatsappLogo } from '@phosphor-icons/react/dist/ssr';
+import { UserCircle } from '@phosphor-icons/react';
+import dogImg from '../../../public/hero-dog.webp';
+import catImg from '../../../public/gato123-removebg-preview (1).png';
+import Image from 'next/image';
+import Link from 'next/link';
+
+export function Hero() {
+    return (
+        <section className="bg-[#FF7043] text-white relative overflow-hidden">
+            <div className="absolute right-4 top-4 z-10 flex flex-col items-end gap-2">
+                <Link
+                    href="/login"
+                    className="flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white px-3 py-2 rounded-full transition-all"
+                    title="Login"
+                >
+                    <UserCircle size={24} weight="fill" />
+                    <span className="font-bold hidden sm:inline">Login</span>
+                </Link>
+                <Link
+                    href="/cadastro"
+                    className="bg-white/20 hover:bg-white/30 text-white px-3 py-2 rounded-full font-bold text-sm transition-all"
+                    title="Cadastre-se"
+                >
+                    Cadastre-se
+                </Link>
+            </div>
+
+            <div>
+                <Image
+                    src={dogImg}
+                    alt="Foto de Cachorro"
+                    fill
+                    sizes='100vw'
+                    priority
+                    className='object-cover opacity-60 lg:hidden'
+                />
+                <div className='absolute inset-0 bg-black opacity-40 md:hidden'></div>
+            </div>
+
+            <div className="container mx-auto pt-16 pb-16 md:pb-0 px-4 relative">
+                <article className='grid grid-cols-1 lg:grid-cols-2 gap-8'>
+                    <div className='space-y-6'>
+                        <h1 className="text-[2rem] md:text-[1.4rem] lg:text-[2rem] font-bold leading-10" data-aos="fade-down">
+                            Seu amigo peludo merece todo o cuidado, amor e atenção que você puder dar.
+                        </h1>
+                        <p className="text-[1rem] md:text-[1.2rem] lg:text-[1.25rem] font-bold" data-aos="fade-right">
+                            Cuidamos do seu pet com os melhores serviços, priorizando o bem-estar e a alegria dele.
+                        </p>
+                        
+                        <div className="flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="500">
+                            <a
+                                target="_blank"
+                                href="https://wa.me/5516996293813?text=Olá, vim pelo site e gostaria de mais informações"
+                                className="bg-green-500 px-5 py-2 rounded-md font-semibold flex items-center justify-center w-fit gap-2"
+                            >
+                                <WhatsappLogo className="w-5 h-5" />
+                                Contato via Whatsapp
+                            </a>
+
+                            <Link
+                                href="/mercadorias"
+                                className="bg-blue-600 px-5 py-2 rounded-md font-semibold flex items-center justify-center w-fit gap-2 hover:bg-blue-700 transition-colors"
+                            >
+                                🛒 Mercadorias
+                            </Link>
+                        </div>
+
+                        <a
+                            data-aos="fade-up"
+                            data-aos-delay="500"
+                            target="_blank" 
+                            href="#"
+                            className="bg-amber-700 px-5 py-2 rounded-md font-semibold flex items-center justify-center w-fit gap-2"
+                        >
+                            <AiFillInstagram className="w-5 h-5" />
+                            Conheça nossos serviços
+                        </a>
+
+                        <div className="mt-8">
+                            <p className="text-sm mb-4">
+                                <b className="bg-black text-white px-2 py-1 rounded-md">20%</b> desconto na primeira compra.
+                            </p>
+
+                            <div className='flex mt-4' data-aos="fade-up" data-aos-delay="500">
+                                <div className='w-50 hidden lg:block'>
+                                    <Image
+                                        src={catImg}
+                                        alt="Foto do gato"
+                                        quality={100}
+                                        className='object-fill'
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className='hidden md:block h-full relative'>
+                        <Image
+                            src={dogImg}
+                            alt='Foto do cachorro'
+                            className='object-contain'
+                            fill
+                            sizes='(max-width: 768px) 0vw, 50vw'
+                            quality={100}
+                            priority
+                        />
+                    </div>
+                </article>
+            </div>
+        </section>
+    )
+}
