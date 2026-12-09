@@ -1,11 +1,10 @@
+
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Storefront, Trash, UserCircle } from '@phosphor-icons/react';
-import Image from 'next/image';
-import catdog from '../../../public/catdog.png';
 
 interface ProdutoNoCarrinho {
   nome: string;
@@ -15,13 +14,12 @@ interface ProdutoNoCarrinho {
 
 const STORAGE_KEY = 'carrinho';
 
-export default function CarrinhoPage() {
+function CarrinhoConteudo() {
   const searchParams = useSearchParams();
   const [carrinho, setCarrinho] = useState<ProdutoNoCarrinho[]>([]);
   const [adicionadoDaURL, setAdicionadoDaURL] = useState(false);
 
   useEffect(() => {
-    // Carrega carrinho do localStorage no carregamento da página
     const salvo = localStorage.getItem(STORAGE_KEY);
     if (salvo) {
       setCarrinho(JSON.parse(salvo));
@@ -29,12 +27,10 @@ export default function CarrinhoPage() {
   }, []);
 
   useEffect(() => {
-    // Atualiza localStorage sempre que carrinho mudar
     localStorage.setItem(STORAGE_KEY, JSON.stringify(carrinho));
   }, [carrinho]);
 
   useEffect(() => {
-    // Só adiciona o produto da URL uma vez
     if (adicionadoDaURL) return;
 
     const nome = searchParams.get('produto');
@@ -55,7 +51,6 @@ export default function CarrinhoPage() {
       setCarrinho((prev) => {
         const existente = prev.find((item) => item.nome === nome);
         if (existente) {
-          // Atualiza quantidade somando
           return prev.map((item) =>
             item.nome === nome
               ? { ...item, quantidade: item.quantidade + quantidade }
@@ -156,5 +151,13 @@ export default function CarrinhoPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function CarrinhoPage() {
+  return (
+    <Suspense fallback={null}>
+      <CarrinhoConteudo />
+    </Suspense>
   );
 }
